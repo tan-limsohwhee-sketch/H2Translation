@@ -1,0 +1,433 @@
+<!-- ... existing code ... -->
+            <!-- 模式选择卡片 -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto mb-8 text-left">
+                <div onclick="selectMode('grid')" id="mode-grid" class="p-4 rounded-2xl border-2 border-rose-400 bg-rose-500/15 cursor-pointer transition relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-bold text-white flex items-center gap-1.5 text-sm">⊞ 九宫格宾果</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded bg-rose-500 text-white font-bold">新玩法</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">自由点选3×3策略格位挑战，连成横/竖/斜线触发宾果双倍积分！</p>
+                </div>
+
+                <div onclick="selectMode('practice')" id="mode-practice" class="p-4 rounded-2xl border-2 border-slate-700 bg-slate-800/40 hover:border-sky-400/60 cursor-pointer transition">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-bold text-white flex items-center gap-1.5 text-sm">🧭 沉浸研习</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-semibold">顺序闯关</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">无倒计时压力，逐题对照课堂术语解析，扎实掌握答题逻辑。</p>
+                </div>
+
+                <div onclick="selectMode('blitz')" id="mode-blitz" class="p-4 rounded-2xl border-2 border-slate-700 bg-slate-800/40 hover:border-amber-400/60 cursor-pointer transition">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-bold text-white flex items-center gap-1.5 text-sm">⚡ 限时特工</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold">25秒/题</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">模拟考场审题节奏，答得越快、连击越高，积分加成越丰厚！</p>
+                </div>
+            </div>
+
+            <button onclick="startGame()" class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-600 to-indigo-600 hover:from-rose-400 hover:to-indigo-500 text-white font-bold text-lg shadow-xl shadow-rose-500/25 transform transition hover:scale-105 active:scale-95 cursor-pointer">
+                启动特工任务 🚀
+            </button>
+        </section>
+
+        <!-- 1.5 九宫格宾果面板 (3x3 Grid) -->
+        <section id="grid-screen" class="hidden fade-in">
+            <!-- 顶部状态条 -->
+            <div class="glass-card rounded-2xl p-4 mb-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <button onclick="backToHome()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-600 cursor-pointer transition">
+                        ← 返回主页
+                    </button>
+                    <div>
+                        <span class="text-xs font-bold text-rose-400 block">⊞ 翻译策略九宫格挑战</span>
+                        <span id="grid-progress-text" class="text-xs text-slate-300">已点亮 0 / 9 格 · 宾果连线 0 条</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="text-right">
+                        <span class="text-xs text-slate-400 block">宾果连线</span>
+                        <span id="bingo-count-display" class="text-lg font-black text-amber-400">0 条</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs text-slate-400 block">当前积分</span>
+                        <span id="grid-score-display" class="text-lg font-black text-sky-400">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 宾果提示横幅 -->
+            <div id="bingo-banner" class="hidden mb-4 p-3 rounded-2xl bg-gradient-to-r from-amber-500/25 via-rose-500/25 to-indigo-500/25 border border-amber-400/50 text-center fade-in">
+                <span id="bingo-banner-text" class="text-sm font-black text-amber-300">🎉 达成宾果连线（BINGO）！额外奖励 +150 分！</span>
+            </div>
+
+            <!-- 3x3 九宫格矩阵 -->
+            <div class="glass-card rounded-3xl p-4 sm:p-6 mb-4">
+                <p class="text-xs text-slate-400 text-center mb-4">点击任意一个策略格位开始作答；点亮横、竖、斜任意一条直线即可触发 <strong class="text-amber-300">BINGO 宾果加分</strong>！</p>
+                <div id="grid-container" class="grid grid-cols-3 gap-2.5 sm:gap-4 max-w-xl mx-auto">
+                    <!-- 动态生成 9 个策略格位 -->
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center px-2">
+                <button onclick="resetGridBoard()" class="text-xs text-slate-400 hover:text-white underline cursor-pointer">
+                    🔄 换一组九宫格题目
+                </button>
+                <button onclick="finishGridGame()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm shadow-lg transition cursor-pointer">
+                    完成挑战并查看评估报告 →
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. 游戏主界面 -->
+<!-- ... existing code ... -->
+                    <div class="mt-5 flex justify-end">
+                        <button onclick="nextQuestion()" id="next-btn" class="px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition flex items-center gap-2 cursor-pointer">
+                            <span>下一题</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 结算界面 -->
+<!-- ... existing code ... -->
+        // 游戏状态变量
+        let currentMode = 'grid'; // 默认推荐 'grid' 九宫格模式，也支持 'practice' 和 'blitz'
+        let currentTopic = 'all'; // 'all', 'part1', 'part2'
+        let activeQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let combo = 0;
+        let maxCombo = 0;
+        let correctCount = 0;
+        let wrongQuestions = [];
+        let timerInterval = null;
+        let timeLeft = 25;
+        let isAnswered = false;
+
+        // 九宫格专用状态
+        let gridCells = []; // 存放 9 个格子对象 { question, status: 'unanswered' | 'correct' | 'wrong', shortTitle }
+        let activeGridIndex = null;
+        let achievedBingoLines = new Set();
+
+        const bingoWinningLines = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8], // 横线
+            [0, 3, 6], [1, 4, 7], [2, 5, 8], // 竖线
+            [0, 4, 8], [2, 4, 6]             // 对角线
+        ];
+
+        // 选择章节范围
+        function selectTopic(topic) {
+            currentTopic = topic;
+            ['all', 'part1', 'part2'].forEach(t => {
+                const btn = document.getElementById(`topic-${t}`);
+                if (t === topic) {
+                    btn.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-rose-500 text-white border border-rose-400 cursor-pointer transition shadow-md";
+                } else {
+                    btn.className = "px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800/80 text-slate-300 border border-slate-600 hover:border-slate-400 cursor-pointer transition";
+                }
+            });
+        }
+
+        // 选择模式
+        function selectMode(mode) {
+            currentMode = mode;
+            const gridCard = document.getElementById('mode-grid');
+            const practiceCard = document.getElementById('mode-practice');
+            const blitzCard = document.getElementById('mode-blitz');
+
+            gridCard.className = mode === 'grid'
+                ? "p-4 rounded-2xl border-2 border-rose-400 bg-rose-500/15 cursor-pointer transition relative overflow-hidden"
+                : "p-4 rounded-2xl border-2 border-slate-700 bg-slate-800/40 hover:border-rose-400/60 cursor-pointer transition relative overflow-hidden";
+
+            practiceCard.className = mode === 'practice'
+                ? "p-4 rounded-2xl border-2 border-sky-400 bg-sky-500/10 cursor-pointer transition"
+                : "p-4 rounded-2xl border-2 border-slate-700 bg-slate-800/40 hover:border-sky-400/60 cursor-pointer transition";
+
+            blitzCard.className = mode === 'blitz'
+                ? "p-4 rounded-2xl border-2 border-amber-400 bg-amber-500/10 cursor-pointer transition"
+                : "p-4 rounded-2xl border-2 border-slate-700 bg-slate-800/40 hover:border-amber-400/60 cursor-pointer transition";
+        }
+
+        // 返回首页
+        function backToHome() {
+            clearInterval(timerInterval);
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('grid-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+
+        // 开始游戏
+        function startGame() {
+            let pool = [];
+            if (currentTopic === 'all') {
+                pool = [...fullQuestionBank];
+            } else {
+                pool = fullQuestionBank.filter(q => q.part === currentTopic);
+            }
+
+            currentQuestionIndex = 0;
+            score = 0;
+            combo = 0;
+            maxCombo = 0;
+            correctCount = 0;
+            wrongQuestions = [];
+
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+
+            if (currentMode === 'grid') {
+                initGridBoard(pool);
+                document.getElementById('quiz-screen').classList.add('hidden');
+                document.getElementById('grid-screen').classList.remove('hidden');
+                return;
+            }
+
+            activeQuestions = pool;
+            document.getElementById('grid-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+
+            updateScoreUI();
+            loadQuestion();
+        }
+
+        // 初始化九宫格棋盘 (从题库抽取9道，若选中单课6题则补充3题综合题凑满9格)
+        function initGridBoard(pool) {
+            let selected = [...pool];
+            if (selected.length < 9) {
+                const others = fullQuestionBank.filter(q => !selected.includes(q));
+                selected = selected.concat(others.slice(0, 9 - selected.length));
+            }
+            // 随机打乱9格顺序，增加每次玩的趣味性
+            selected = selected.slice(0, 9).sort(() => Math.random() - 0.5);
+
+            const shortLabels = [
+                "策略映照", "归化vs异化", "音译法",
+                "套用法", "增词法", "省词法",
+                "词类转换", "变序法", "转句/正反译"
+            ];
+
+            gridCells = selected.map((q, idx) => {
+                // 提取简洁标签用于九宫格展示
+                let badge = q.category.replace(/技巧 \d+：/, '').split('(')[0].trim();
+                if (badge.length > 8) badge = shortLabels[idx] || badge.slice(0, 7);
+                return {
+                    question: q,
+                    status: 'unanswered',
+                    shortTitle: badge,
+                    gridNum: idx + 1
+                };
+            });
+
+            achievedBingoLines.clear();
+            document.getElementById('bingo-banner').classList.add('hidden');
+            renderGridBoard();
+        }
+
+        function resetGridBoard() {
+            score = 0;
+            combo = 0;
+            maxCombo = 0;
+            correctCount = 0;
+            wrongQuestions = [];
+            let pool = currentTopic === 'all' ? [...fullQuestionBank] : fullQuestionBank.filter(q => q.part === currentTopic);
+            initGridBoard(pool);
+        }
+
+        // 渲染 3x3 九宫格
+        function renderGridBoard() {
+            const container = document.getElementById('grid-container');
+            container.innerHTML = '';
+
+            // 找出所有已经连成线的格子索引，用于高亮金色边框
+            const bingoHighlightedCells = new Set();
+            achievedBingoLines.forEach(lineKey => {
+                lineKey.split('-').map(Number).forEach(i => bingoHighlightedCells.add(i));
+            });
+
+            gridCells.forEach((cell, idx) => {
+                const btn = document.createElement('button');
+                const isBingoCell = bingoHighlightedCells.has(idx);
+
+                let baseStyle = "aspect-square rounded-2xl p-2.5 sm:p-4 flex flex-col items-center justify-center text-center transition transform active:scale-95 border-2 relative ";
+                if (cell.status === 'unanswered') {
+                    baseStyle += "bg-slate-800/80 hover:bg-slate-700/90 border-slate-600/70 hover:border-rose-400 cursor-pointer hover:-translate-y-1 shadow-md";
+                } else if (cell.status === 'correct') {
+                    baseStyle += isBingoCell
+                        ? "bg-gradient-to-br from-amber-500/30 to-emerald-500/30 border-amber-400 shadow-lg shadow-amber-500/20 cursor-default"
+                        : "bg-emerald-500/20 border-emerald-400/80 cursor-default";
+                } else {
+                    baseStyle += "bg-rose-500/20 border-rose-400/80 cursor-default";
+                }
+
+                btn.className = baseStyle;
+
+                let statusIcon = `<span class="text-xs font-mono text-slate-400 mb-1">#0${cell.gridNum}</span>`;
+                if (cell.status === 'correct') {
+                    statusIcon = `<span class="text-lg sm:text-xl mb-1">${isBingoCell ? '🌟' : '✅'}</span>`;
+                } else if (cell.status === 'wrong') {
+                    statusIcon = `<span class="text-lg sm:text-xl mb-1">❌</span>`;
+                }
+
+                btn.innerHTML = `
+                    ${statusIcon}
+                    <span class="text-xs sm:text-sm font-extrabold text-white leading-tight line-clamp-2">${cell.shortTitle}</span>
+                    <span class="text-[10px] mt-1.5 px-2 py-0.5 rounded-full ${
+                        cell.status === 'unanswered' ? 'bg-slate-900/80 text-sky-300' :
+                        cell.status === 'correct' ? 'bg-emerald-500/30 text-emerald-200' : 'bg-rose-500/30 text-rose-200'
+                    }">
+                        ${cell.status === 'unanswered' ? '点击挑战' : cell.status === 'correct' ? '已攻克' : '需复盘'}
+                    </span>
+                `;
+
+                if (cell.status === 'unanswered') {
+                    btn.onclick = () => openGridCellQuestion(idx);
+                }
+                container.appendChild(btn);
+            });
+
+            // 更新九宫格顶部统计
+            const completed = gridCells.filter(c => c.status !== 'unanswered').length;
+            document.getElementById('grid-progress-text').textContent = `已作答 ${completed} / 9 格 · 宾果连线 ${achievedBingoLines.size} 条`;
+            document.getElementById('bingo-count-display').textContent = `${achievedBingoLines.size} 条`;
+            document.getElementById('grid-score-display').textContent = score;
+        }
+
+        // 打开九宫格某一格的题目
+        function openGridCellQuestion(idx) {
+            activeGridIndex = idx;
+            activeQuestions = [gridCells[idx].question];
+            currentQuestionIndex = 0;
+
+            document.getElementById('grid-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+
+            updateScoreUI();
+            loadQuestion();
+            // 覆盖进度数字显示为九宫格编号
+            document.getElementById('question-counter').textContent = `九宫格 #0${idx + 1}`;
+        }
+
+        // 检查九宫格是否达成新的宾果连线
+        function checkGridBingo() {
+            let newLinesCount = 0;
+            bingoWinningLines.forEach(line => {
+                const key = line.join('-');
+                if (!achievedBingoLines.has(key)) {
+                    const isAllCorrect = line.every(idx => gridCells[idx].status === 'correct');
+                    if (isAllCorrect) {
+                        achievedBingoLines.add(key);
+                        newLinesCount++;
+                    }
+                }
+            });
+
+            if (newLinesCount > 0) {
+                const bonus = newLinesCount * 150;
+                score += bonus;
+                const banner = document.getElementById('bingo-banner');
+                document.getElementById('bingo-banner-text').textContent = `🎉 恭喜达成 ${newLinesCount} 条宾果连线（BINGO）！额外奖励 +${bonus} 分！`;
+                banner.classList.remove('hidden');
+            }
+        }
+
+        function finishGridGame() {
+            const answeredCells = gridCells.filter(c => c.status !== 'unanswered');
+            if (answeredCells.length === 0) {
+                // 如果一题都没答，提示先选一格
+                const banner = document.getElementById('bingo-banner');
+                document.getElementById('bingo-banner-text').textContent = `💡 请先点击任意九宫格完成至少一题挑战，再生成评估报告哦！`;
+                banner.classList.remove('hidden');
+                return;
+            }
+            activeQuestions = answeredCells.map(c => c.question);
+            showResults();
+        }
+
+        // 加载当前题目
+// ... existing code ...
+            if (isCorrect) {
+                selectedBtn.classList.add('option-correct');
+                combo++;
+                if (combo > maxCombo) maxCombo = combo;
+                correctCount++;
+
+                // 计算得分（基础100分 + 连击奖励 + 限时速度奖励）
+                let earned = 100 + (combo - 1) * 20;
+                if (currentMode === 'blitz') {
+                    earned += timeLeft * 4;
+                }
+                score += earned;
+                if (currentMode === 'grid' && activeGridIndex !== null) {
+                    gridCells[activeGridIndex].status = 'correct';
+                }
+                showFeedback(true, `回答正确！+${earned} 分`, q);
+            } else {
+                selectedBtn.classList.add('option-wrong');
+                buttons[q.correct].classList.add('option-correct');
+                combo = 0;
+                if (currentMode === 'grid' && activeGridIndex !== null) {
+                    gridCells[activeGridIndex].status = 'wrong';
+                }
+                wrongQuestions.push({
+                    category: q.category,
+                    source: q.source,
+                    correctAnswer: q.options[q.correct],
+                    explanation: q.explanation
+                });
+                showFeedback(false, "差一点！对照课件笔记看看解析吧", q);
+            }
+
+            updateScoreUI();
+        }
+
+        // 限时模式超时处理
+// ... existing code ...
+            title.textContent = titleText;
+            exp.textContent = questionObj.explanation;
+            tip.textContent = questionObj.tip;
+
+            if (currentMode === 'grid') {
+                nextBtn.querySelector('span').textContent = "返回九宫格棋盘";
+            } else if (currentQuestionIndex === activeQuestions.length - 1) {
+                nextBtn.querySelector('span').textContent = "查看特工评估报告";
+            } else {
+                nextBtn.querySelector('span').textContent = "下一题";
+            }
+
+            panel.classList.remove('hidden');
+        }
+
+        // 更新分数与连击UI
+// ... existing code ...
+        // 切换下一题或结束
+        function nextQuestion() {
+            if (currentMode === 'grid') {
+                document.getElementById('quiz-screen').classList.add('hidden');
+                document.getElementById('grid-screen').classList.remove('hidden');
+                checkGridBingo();
+                renderGridBoard();
+
+                // 若 9 格全部答完，自动弹出提示
+                const allDone = gridCells.every(c => c.status !== 'unanswered');
+                if (allDone) {
+                    const banner = document.getElementById('bingo-banner');
+                    document.getElementById('bingo-banner-text').textContent = `🏆 九宫格 9 大格位已全部探索完毕！点击右下角查看你的特工评估报告！`;
+                    banner.classList.remove('hidden');
+                }
+                return;
+            }
+
+            currentQuestionIndex++;
+            if (currentQuestionIndex < activeQuestions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // 显示结算界面
+// ... existing code ...
