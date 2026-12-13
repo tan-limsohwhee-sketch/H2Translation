@@ -1,32 +1,180 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="zh-SG">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>狮城译境：JPJC 翻译策略与技巧特工队</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Sans SC & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #fffbeb 0%, #f0f9ff 50%, #fdf2f8 100%);
+            min-height: 100vh;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        /* 明亮通透卡片效果 */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+        }
+
+        /* 选项按钮动效 */
+        .option-btn {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            color: #1e293b;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            background: #f0f9ff;
+            border-color: #38bdf8;
+            box-shadow: 0 10px 15px -3px rgba(56, 189, 248, 0.18);
+        }
+
+        .option-btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        /* 正确与错误状态 */
+        .option-correct {
+            background: #ecfdf5 !important;
+            border-color: #10b981 !important;
+            color: #065f46 !important;
+        }
+
+        .option-wrong {
+            background: #fef2f2 !important;
+            border-color: #ef4444 !important;
+            color: #991b1b !important;
+        }
+
+        /* 浮动装饰光晕 */
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.55;
+            animation: float 10s infinite ease-in-out alternate;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, -30px) scale(1.1); }
+        }
+
+        /* 渐入动画 */
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 徽章呼吸灯 */
+        .badge-pulse {
+            animation: pulseGlow 2s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.35); }
+            50% { box-shadow: 0 0 0 8px rgba(244, 63, 94, 0); }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4 sm:p-6">
+
+    <!-- 背景氛围光晕 -->
+    <div class="glow-orb bg-amber-200 w-80 h-80 top-10 left-10"></div>
+    <div class="glow-orb bg-sky-200 w-96 h-96 bottom-10 right-10" style="animation-delay: -5s;"></div>
+
+    <!-- 主容器 -->
+    <main class="w-full max-w-3xl mx-auto">
+        
+        <!-- 顶部导航/状态栏 -->
+        <header class="flex items-center justify-between mb-6 px-2">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500 to-amber-400 flex items-center justify-center font-black text-white text-xl shadow-md">
+                    译
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-800">狮城译境 <span class="text-rose-600 text-sm font-bold ml-1">JPJC 翻译复习专版</span></h1>
+                    <p class="text-xs text-slate-500 font-medium">翻译策略（一）&（二）· 2大宏观策略 × 8大微观技巧</p>
+                </div>
+            </div>
+            
+            <!-- 快捷知识卡按钮 -->
+            <button onclick="toggleCheatSheet()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-sky-50 border border-slate-200 text-xs sm:text-sm font-bold text-sky-600 flex items-center gap-1.5 transition cursor-pointer shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                <span>8大技巧速查表</span>
+            </button>
+        </header>
+
+        <!-- 1. 开始界面 -->
+        <section id="start-screen" class="glass-card rounded-3xl p-6 sm:p-10 text-center fade-in">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-100 border border-rose-200 text-rose-600 text-xs font-bold mb-4">
+                <span>🇸🇬 JPJC H2 Translation 课后同步巩固系统</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-black text-slate-800 mb-4 leading-tight">
+                先定策略，再用技巧：<br class="sm:hidden">炼成高阶双语译者！
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto mb-6 leading-relaxed">
+                全面覆盖课堂讲义中的 <strong class="text-amber-600">归化/异化映照关系</strong>、<strong class="text-sky-600">词语级4大技巧</strong>（音译、套用、增词、省词）与 <strong class="text-emerald-600">句式重构4大技巧</strong>（词类转换、变序、转句拆合、正反译），含 <strong class="text-rose-600">AI 译文审校实战</strong>！
+            </p>
+
+            <!-- 关卡范围选择 -->
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-6">
+                <button onclick="selectTopic('all')" id="topic-all" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-rose-500 text-white border border-rose-500 cursor-pointer transition shadow-sm">
+                    全部综合 (12题)
+                </button>
+                <button onclick="selectTopic('part1')" id="topic-part1" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-rose-300 cursor-pointer transition">
+                    第一课：策略与词法 (6题)
+                </button>
+                <button onclick="selectTopic('part2')" id="topic-part2" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-rose-300 cursor-pointer transition">
+                    第二课：句式重构与AI审校 (6题)
+                </button>
+            </div>
+
             <!-- 模式选择卡片 -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto mb-8 text-left">
-                <div onclick="selectMode('grid')" id="mode-grid" class="p-4 rounded-2xl border-2 border-rose-400 bg-rose-500/15 cursor-pointer transition relative overflow-hidden">
+                <div onclick="selectMode('grid')" id="mode-grid" class="p-4 rounded-2xl border-2 border-rose-400 bg-rose-50/80 cursor-pointer transition relative overflow-hidden shadow-sm">
                     <div class="flex items-center justify-between mb-1">
-                        <span class="font-bold text-white flex items-center gap-1.5 text-sm">⊞ 九宫格宾果</span>
+                        <span class="font-bold text-slate-800 flex items-center gap-1.5 text-sm">⊞ 九宫格宾果</span>
                         <span class="text-[10px] px-2 py-0.5 rounded bg-rose-500 text-white font-bold">新玩法</span>
                     </div>
-                    <p class="text-xs text-slate-300 leading-relaxed">自由点选3×3策略格位挑战，连成横/竖/斜线触发宾果双倍积分！</p>
+                    <p class="text-xs text-slate-600 leading-relaxed">自由点选3×3策略格位挑战，连成横/竖/斜线触发宾果双倍积分！</p>
                 </div>
 
-                <div onclick="selectMode('practice')" id="mode-practice" class="p-4 rounded-2xl border-2 border-slate-700 bg-slate-800/40 hover:border-sky-400/60 cursor-pointer transition">
+                <div onclick="selectMode('practice')" id="mode-practice" class="p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-sky-400 cursor-pointer transition">
                     <div class="flex items-center justify-between mb-1">
-                        <span class="font-bold text-white flex items-center gap-1.5 text-sm">🧭 沉浸研习</span>
-                        <span class="text-[10px] px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-semibold">顺序闯关</span>
+                        <span class="font-bold text-slate-800 flex items-center gap-1.5 text-sm">🧭 沉浸研习</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded bg-sky-100 text-sky-700 font-bold">顺序闯关</span>
                     </div>
-                    <p class="text-xs text-slate-300 leading-relaxed">无倒计时压力，逐题对照课堂术语解析，扎实掌握答题逻辑。</p>
+                    <p class="text-xs text-slate-600 leading-relaxed">无倒计时压力，逐题对照课堂术语解析，扎实掌握答题逻辑。</p>
                 </div>
 
-                <div onclick="selectMode('blitz')" id="mode-blitz" class="p-4 rounded-2xl border-2 border-slate-700 bg-slate-800/40 hover:border-amber-400/60 cursor-pointer transition">
+                <div onclick="selectMode('blitz')" id="mode-blitz" class="p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-amber-400 cursor-pointer transition">
                     <div class="flex items-center justify-between mb-1">
-                        <span class="font-bold text-white flex items-center gap-1.5 text-sm">⚡ 限时特工</span>
-                        <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold">25秒/题</span>
+                        <span class="font-bold text-slate-800 flex items-center gap-1.5 text-sm">⚡ 限时特工</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded bg-amber-100 text-amber-700 font-bold">25秒/题</span>
                     </div>
-                    <p class="text-xs text-slate-300 leading-relaxed">模拟考场审题节奏，答得越快、连击越高，积分加成越丰厚！</p>
+                    <p class="text-xs text-slate-600 leading-relaxed">模拟考场审题节奏，答得越快、连击越高，积分加成越丰厚！</p>
                 </div>
             </div>
 
-            <button onclick="startGame()" class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-600 to-indigo-600 hover:from-rose-400 hover:to-indigo-500 text-white font-bold text-lg shadow-xl shadow-rose-500/25 transform transition hover:scale-105 active:scale-95 cursor-pointer">
+            <button onclick="startGame()" class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 hover:from-rose-400 hover:to-amber-400 text-white font-extrabold text-lg shadow-lg shadow-rose-500/25 transform transition hover:scale-105 active:scale-95 cursor-pointer">
                 启动特工任务 🚀
             </button>
         </section>
@@ -36,53 +184,128 @@
             <!-- 顶部状态条 -->
             <div class="glass-card rounded-2xl p-4 mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
-                    <button onclick="backToHome()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-600 cursor-pointer transition">
+                    <button onclick="backToHome()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 border border-slate-200 cursor-pointer transition">
                         ← 返回主页
                     </button>
                     <div>
-                        <span class="text-xs font-bold text-rose-400 block">⊞ 翻译策略九宫格挑战</span>
-                        <span id="grid-progress-text" class="text-xs text-slate-300">已点亮 0 / 9 格 · 宾果连线 0 条</span>
+                        <span class="text-xs font-extrabold text-rose-600 block">⊞ 翻译策略九宫格挑战</span>
+                        <span id="grid-progress-text" class="text-xs text-slate-500 font-medium">已作答 0 / 9 格 · 宾果连线 0 条</span>
                     </div>
                 </div>
                 <div class="flex items-center gap-4">
                     <div class="text-right">
-                        <span class="text-xs text-slate-400 block">宾果连线</span>
-                        <span id="bingo-count-display" class="text-lg font-black text-amber-400">0 条</span>
+                        <span class="text-xs text-slate-500 block">宾果连线</span>
+                        <span id="bingo-count-display" class="text-lg font-black text-amber-500">0 条</span>
                     </div>
                     <div class="text-right">
-                        <span class="text-xs text-slate-400 block">当前积分</span>
-                        <span id="grid-score-display" class="text-lg font-black text-sky-400">0</span>
+                        <span class="text-xs text-slate-500 block">当前积分</span>
+                        <span id="grid-score-display" class="text-lg font-black text-sky-600">0</span>
                     </div>
                 </div>
             </div>
 
             <!-- 宾果提示横幅 -->
-            <div id="bingo-banner" class="hidden mb-4 p-3 rounded-2xl bg-gradient-to-r from-amber-500/25 via-rose-500/25 to-indigo-500/25 border border-amber-400/50 text-center fade-in">
-                <span id="bingo-banner-text" class="text-sm font-black text-amber-300">🎉 达成宾果连线（BINGO）！额外奖励 +150 分！</span>
+            <div id="bingo-banner" class="hidden mb-4 p-3.5 rounded-2xl bg-gradient-to-r from-amber-100 via-rose-100 to-sky-100 border border-amber-300 text-center fade-in shadow-sm">
+                <span id="bingo-banner-text" class="text-sm font-black text-amber-800">🎉 达成宾果连线（BINGO）！额外奖励 +150 分！</span>
             </div>
 
             <!-- 3x3 九宫格矩阵 -->
             <div class="glass-card rounded-3xl p-4 sm:p-6 mb-4">
-                <p class="text-xs text-slate-400 text-center mb-4">点击任意一个策略格位开始作答；点亮横、竖、斜任意一条直线即可触发 <strong class="text-amber-300">BINGO 宾果加分</strong>！</p>
+                <p class="text-xs text-slate-600 text-center mb-4">点击任意一个策略格位开始作答；点亮横、竖、斜任意一条直线即可触发 <strong class="text-amber-600">BINGO 宾果加分</strong>！</p>
                 <div id="grid-container" class="grid grid-cols-3 gap-2.5 sm:gap-4 max-w-xl mx-auto">
                     <!-- 动态生成 9 个策略格位 -->
                 </div>
             </div>
 
             <div class="flex justify-between items-center px-2">
-                <button onclick="resetGridBoard()" class="text-xs text-slate-400 hover:text-white underline cursor-pointer">
+                <button onclick="resetGridBoard()" class="text-xs font-semibold text-slate-500 hover:text-rose-600 underline cursor-pointer">
                     🔄 换一组九宫格题目
                 </button>
-                <button onclick="finishGridGame()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm shadow-lg transition cursor-pointer">
+                <button onclick="finishGridGame()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm shadow-md transition cursor-pointer">
                     完成挑战并查看评估报告 →
                 </button>
             </div>
         </section>
 
         <!-- 2. 游戏主界面 -->
-<!-- ... existing code ... -->
+        <section id="quiz-screen" class="hidden fade-in">
+            <!-- 进度与计分条 -->
+            <div class="glass-card rounded-2xl p-4 mb-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">关卡进度</span>
+                    <span id="question-counter" class="text-sm font-extrabold text-slate-800 bg-slate-100 px-3 py-1 rounded-lg border border-slate-200">1 / 12</span>
+                </div>
+
+                <!-- 倒计时显示（仅限时模式显示） -->
+                <div id="timer-box" class="hidden items-center gap-2 px-3 py-1 rounded-lg bg-amber-100 border border-amber-300 text-amber-700 font-mono font-bold text-sm">
+                    <span>⏱️</span>
+                    <span id="timer-text">25s</span>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <div id="combo-badge" class="hidden items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-100 border border-rose-300 text-rose-600 text-xs font-bold badge-pulse">
+                        <span>🔥</span>
+                        <span id="combo-text">2 连击</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs text-slate-500 block">当前积分</span>
+                        <span id="score-display" class="text-lg font-black text-sky-600">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 进度条 -->
+            <div class="w-full h-2.5 bg-slate-200 rounded-full mb-5 overflow-hidden">
+                <div id="progress-bar" class="h-full bg-gradient-to-r from-rose-500 to-amber-400 transition-all duration-500" style="width: 10%"></div>
+            </div>
+
+            <!-- 题目卡片 -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 mb-4">
+                <!-- 题型标签 -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span id="q-category" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700 border border-indigo-200">
+                        策略辨析
+                    </span>
+                    <span id="q-context" class="text-xs text-slate-500 font-medium italic">
+                        语境：课堂案例
+                    </span>
+                </div>
+
+                <!-- 原文与译文对比展示区 -->
+                <div class="bg-sky-50/70 rounded-2xl p-4 sm:p-5 border border-sky-200/80 mb-6">
+                    <div class="mb-3 pb-3 border-b border-sky-200/70">
+                        <span id="source-label" class="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-1">原文 (Source Text)</span>
+                        <p id="source-text" class="text-base sm:text-lg font-semibold text-slate-800 leading-relaxed"></p>
+                    </div>
+                    <div>
+                        <span id="target-label" class="text-xs font-bold text-sky-600 uppercase tracking-wider block mb-1">译文 (Target Text)</span>
+                        <p id="target-text" class="text-base sm:text-lg font-extrabold text-amber-700 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- 问题题干 -->
+                <h3 id="question-prompt" class="text-base sm:text-lg font-extrabold text-slate-800 mb-4"></h3>
+
+                <!-- 选项列表 -->
+                <div id="options-container" class="grid grid-cols-1 gap-3">
+                    <!-- 动态生成选项 -->
+                </div>
+
+                <!-- 答案解析面板 (答题后展示) -->
+                <div id="feedback-panel" class="hidden mt-6 p-5 rounded-2xl bg-slate-50 border border-slate-200 fade-in">
+                    <div class="flex items-start gap-3">
+                        <div id="feedback-icon" class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg shrink-0 mt-0.5"></div>
+                        <div class="flex-1">
+                            <h4 id="feedback-title" class="font-bold text-base mb-1"></h4>
+                            <p id="feedback-explanation" class="text-sm text-slate-700 leading-relaxed mb-3"></p>
+                            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                                <strong class="text-amber-700">💡 课堂核心笔记：</strong>
+                                <span id="feedback-tip"></span>
+                            </div>
+                        </div>
+                    </div>
                     <div class="mt-5 flex justify-end">
-                        <button onclick="nextQuestion()" id="next-btn" class="px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition flex items-center gap-2 cursor-pointer">
+                        <button onclick="nextQuestion()" id="next-btn" class="px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-sm transition flex items-center gap-2 cursor-pointer shadow-sm">
                             <span>下一题</span>
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
                         </button>
@@ -92,7 +315,325 @@
         </section>
 
         <!-- 3. 结算界面 -->
-<!-- ... existing code ... -->
+        <section id="result-screen" class="hidden glass-card rounded-3xl p-6 sm:p-10 text-center fade-in">
+            <div id="rank-badge" class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-amber-400 to-rose-500 flex items-center justify-center text-4xl shadow-lg">
+                🏆
+            </div>
+            <p class="text-xs font-extrabold uppercase tracking-widest text-rose-600 mb-1">JPJC 翻译特工评估报告</p>
+            <h2 id="rank-title" class="text-2xl sm:text-3xl font-black text-slate-800 mb-2">首席双语译官</h2>
+            <p id="rank-desc" class="text-sm text-slate-600 max-w-md mx-auto mb-6"></p>
+
+            <!-- 数据统计面板 -->
+            <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto mb-8">
+                <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200">
+                    <span class="text-xs text-slate-500 font-semibold block mb-1">最终得分</span>
+                    <span id="final-score" class="text-2xl font-black text-sky-600">0</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                    <span class="text-xs text-slate-500 font-semibold block mb-1">准确率</span>
+                    <span id="final-accuracy" class="text-2xl font-black text-emerald-600">0%</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                    <span class="text-xs text-slate-500 font-semibold block mb-1">最高连击</span>
+                    <span id="final-combo" class="text-2xl font-black text-amber-500">0</span>
+                </div>
+            </div>
+
+            <!-- 错题回顾区 -->
+            <div id="review-section" class="text-left max-w-xl mx-auto mb-8 hidden">
+                <h3 class="text-sm font-bold text-slate-700 mb-3 flex items-center gap-2">
+                    <span>📌 重点错题复盘（对照8大技巧）</span>
+                </h3>
+                <div id="wrong-list" class="space-y-3 max-h-60 overflow-y-auto pr-1">
+                    <!-- 动态插入错题 -->
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button onclick="backToHome()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold border border-slate-200 transition cursor-pointer">
+                    切换章节 / 模式
+                </button>
+                <button onclick="startGame()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 to-amber-500 hover:from-rose-400 hover:to-amber-400 text-white font-bold shadow-md transition cursor-pointer">
+                    再战一轮 🔄
+                </button>
+                <button onclick="toggleCheatSheet()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-700 font-bold border border-sky-200 transition cursor-pointer">
+                    打开 8 大技巧速查表 📚
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 策略速查锦囊模态框 (Modal) —— 完全同步 JPJC 课件 1 & 2 -->
+    <div id="cheatsheet-modal" class="fixed inset-0 z-50 hidden bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white border border-slate-200 shadow-2xl rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden fade-in">
+            <div class="p-5 border-b border-slate-100 flex items-center justify-between bg-amber-50/60">
+                <h3 class="text-lg font-extrabold text-slate-800 flex items-center gap-2">
+                    <span>📖 JPJC《翻译策略与技巧》核心速查全表</span>
+                </h3>
+                <button onclick="toggleCheatSheet()" class="w-8 h-8 rounded-lg bg-white hover:bg-rose-50 text-slate-500 hover:text-rose-600 border border-slate-200 flex items-center justify-center cursor-pointer">
+                    ✕
+                </button>
+            </div>
+            <div class="p-5 overflow-y-auto space-y-4 text-sm">
+                <!-- 第一部分：策略与技巧的映照关系 -->
+                <div class="p-4 rounded-2xl bg-rose-50/80 border border-rose-200">
+                    <h4 class="font-extrabold text-rose-600 mb-2">【核心总纲】翻译策略 vs 翻译技巧的映照关系</h4>
+                    <p class="text-xs text-slate-700 mb-2">第一步：<strong class="text-slate-900">明确宏观策略（语篇层面）</strong> → 第二步：<strong class="text-slate-900">选择具体微观技巧（词、短语、句子层面）</strong></p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="p-3 rounded-xl bg-white border border-rose-100 shadow-sm">
+                            <strong class="text-amber-600 block mb-1">1. 归化 (Domestication) / 意译</strong>
+                            <span class="text-slate-600">倾向使用：<strong class="text-slate-900">套用法、正说反译、词类转换、转句译法</strong>等，消除文化隔阂，符合目标语习惯。</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-white border border-rose-100 shadow-sm">
+                            <strong class="text-sky-600 block mb-1">2. 异化 (Foreignization) / 直译</strong>
+                            <span class="text-slate-600">倾向使用：<strong class="text-slate-900">音译法、增词法（加注）、变序法（保留原句结构）</strong>等，保留源语文化特色。</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第二部分：词语层面 1-4 -->
+                <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200">
+                    <h4 class="font-extrabold text-sky-700 mb-2">【第一课】词语级翻译技巧 (1 - 4)</h4>
+                    <ul class="space-y-2 text-slate-700 text-xs leading-relaxed">
+                        <li><strong class="text-slate-900">1. 音译法 (Transliteration)：</strong>保留源语发音与文化色彩（异化）。例：<em>Kaya toast → 咖椰吐司</em>；<em>肉骨茶 → bak kut teh</em>。</li>
+                        <li><strong class="text-slate-900">2. 套用法 (Adaptation)：</strong>借用目标语现成的对等成语或俗语（归化）。例：<em>Love me, love my dog → 爱屋及乌</em>；<em>三个臭皮匠，顶个诸葛亮 → Two heads are better than one</em>。</li>
+                        <li><strong class="text-slate-900">3. 增词法 / 增译法 (Amplification)：</strong>添加必要的词语或文化解释以补足语义。例：<em>Wet market → 卖新鲜肉类和蔬菜的湿巴刹</em>。</li>
+                        <li><strong class="text-slate-900">4. 省词法 / 省译法 (Omission)：</strong>删去目标语中不需要的助词、重复代词或冗余词。例：<em>shrugged his shoulders → 耸了耸肩</em>；<em>保持高度的警惕性 → remain highly vigilant</em>。</li>
+                    </ul>
+                </div>
+
+                <!-- 第三部分：句式重构 5-8 -->
+                <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+                    <h4 class="font-extrabold text-emerald-700 mb-2">【第二课】句式重构翻译技巧 (5 - 8)</h4>
+                    <ul class="space-y-2 text-slate-700 text-xs leading-relaxed">
+                        <li><strong class="text-slate-900">5. 词类（词性）转换法 (Conversion)：</strong>英语多用名词/介词（静态），中文多用动词（动态）。例：<em>The successful launch of the satellite → 卫星成功发射</em>（名转动）。</li>
+                        <li><strong class="text-slate-900">6. 变序法 / 换序译法 (Inversion)：</strong>调整定语、状语位置以符合目标语句法。例：<em>The meeting held at the headquarters yesterday → 昨天在总部举行的会议</em>（后置定语前置）。</li>
+                        <li><strong class="text-slate-900">7. 转句译法 / 拆合法 (Recasting)：</strong>英文多“形合”长句，中文多“意合”流水短句，翻译时需拆分长句或合并短句。</li>
+                        <li><strong class="text-slate-900">8. 正说反译 / 反说正译 (Negation)：</strong>肯定与否定视角互换。例：<em>Wet paint → 油漆未干</em>；<em>请勿践踏草坪 → Keep off the grass</em>。</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="p-4 border-t border-slate-100 text-right bg-slate-50">
+                <button onclick="toggleCheatSheet()" class="px-5 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs cursor-pointer shadow-sm">
+                    我记住了，继续特工任务
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 严格对齐 JPJC《翻译策略与技巧（一）&（二）》课件的 12 道精选题目
+        const fullQuestionBank = [
+            // --- 第一课：策略与词法 (part1) ---
+            {
+                part: 'part1',
+                category: "策略与技巧的映照关系",
+                context: "JPJC 课件一 · 核心总纲",
+                source: "翻译的第一步：明确宏观策略（语篇层面） → 再根据策略选择具体的微观技巧（词、短语、句子层面）。",
+                target: "若一篇面向外国游客的旅游介绍决定采用“异化（Foreignization）/ 直译”策略，以保留新加坡原汁原味的文化色彩……",
+                prompt: "根据课件中的“策略与技巧映照关系”，译者最倾向于组合使用哪一组翻译技巧？",
+                options: [
+                    "音译法 + 增词法（加注）",
+                    "套用法 + 省词法",
+                    "正说反译 + 转句译法",
+                    "词类转换 + 套用法"
+                ],
+                correct: 0,
+                explanation: "课件明确指出：【异化（Foreignization）/ 直译】倾向使用的技巧包括“音译法、增词法（加注）、变序法（保留原句结构）”；而【归化（Domestication）/ 意译】则倾向使用“套用法、正说反译、词类转换、转句译法”。",
+                tip: "考场评论题黄金结构：先点明宏观策略（归化/异化），再说明通过哪项具体微观技巧（如音译+增词加注）来实现该策略。"
+            },
+            {
+                part: 'part1',
+                category: "宏观策略：归化 vs 异化",
+                context: "JPJC 课件一 · 课堂思考题",
+                source: "The Hungry Ghost Festival, is observed by Chinese Buddhists and Taoists who believe that during the seventh month the gates of Hell are opened...",
+                target: "在新加坡的本地华文语境中，将其译为“中元节”，而不是字面直译的“饿鬼节”。",
+                prompt: "将 “The Hungry Ghost Festival” 译为“中元节”，这种处理方式主要体现了哪种宏观翻译策略？",
+                options: [
+                    "归化策略（符合本地华语文化习惯与受众认知）",
+                    "异化策略（保留英文直译的字面冲击力）",
+                    "音译策略（按英文发音音译成中文）",
+                    "省词策略（删除了原文的宗教文化背景）"
+                ],
+                correct: 0,
+                explanation: "新加坡华人社会向来使用传统节日名称“中元节”，若直译为“饿鬼节”不仅带有贬义色彩，也不符合本地华语文化习惯。采用目标语受众熟悉的固有名称，属于典型的【归化策略 (Domestication)】。",
+                tip: "翻译文化专有项时，必须考虑“目标读者”与“本地语境”：面对本地华语读者，用“中元节”最自然得体。"
+            },
+            {
+                part: 'part1',
+                category: "技巧 1：音译法 (Transliteration)",
+                context: "JPJC 课件一 · 词语级技巧",
+                source: "Kaya toast / 肉骨茶 / 二胡",
+                target: "咖椰吐司 / bak kut teh / er hu",
+                prompt: "用读音相近的文字转写文化专有名词（如将“肉骨茶”译为 bak kut teh），这种技巧属于：",
+                options: [
+                    "音译法 (Transliteration) —— 服务于“异化”策略",
+                    "套用法 (Adaptation) —— 服务于“归化”策略",
+                    "省词法 (Omission) —— 服务于“意译”策略",
+                    "变序法 (Inversion) —— 调整句法结构"
+                ],
+                correct: 0,
+                explanation: "当源语包含独特的食物、乐器或地方文化专有名词，且目标语缺乏对应词时，采用【音译法 (Transliteration)】能最大程度保留原汁原味的文化色彩，属于“异化”策略的重要手段。",
+                tip: "新加坡本地特有的“咖椰吐司 (Kaya toast)”、“巴刹 (Pasar)”都是音译法的经典例子。"
+            },
+            {
+                part: 'part1',
+                category: "技巧 2：套用法 (Adaptation)",
+                context: "JPJC 课件一 · 词语级技巧",
+                source: "三个臭皮匠，顶个诸葛亮。 / Love me, love my dog.",
+                target: "Two heads are better than one. / 爱屋及乌。",
+                prompt: "当源语包含成语或俗语时，直接借用目标语中功能对等的现成习语，这被称为：",
+                options: [
+                    "套用法 (Adaptation)",
+                    "音译法 (Transliteration)",
+                    "增词法 (Amplification)",
+                    "变序法 (Inversion)"
+                ],
+                correct: 0,
+                explanation: "英语里没有“诸葛亮”，中文里也没有“爱我的狗”这种说法。借用目标语文化中现成的对等习语，让读者瞬间领会含义，这就是【套用法 (Adaptation)】，属于“归化”策略。",
+                tip: "课件中其他套用法经典例句：To kill two birds with one stone → 一举两得；搬石头砸自己的脚 → shoot yourself in the foot。"
+            },
+            {
+                part: 'part1',
+                category: "技巧 3：增词法 (Amplification)",
+                context: "JPJC 课件一 · 词语级技巧",
+                source: "Wet market",
+                target: "卖新鲜肉类和蔬菜的湿巴刹",
+                prompt: "面对不熟悉新加坡日常生活的读者，译者在“湿巴刹”前补充了“卖新鲜肉类和蔬菜的”，这运用了：",
+                options: [
+                    "增词法 / 增译法 (Amplification)",
+                    "省词法 / 省译法 (Omission)",
+                    "套用法 (Adaptation)",
+                    "正说反译 (Negation)"
+                ],
+                correct: 0,
+                explanation: "在原文基础上添加必要的词语、词组或背景解释，使译文在文化背景和语义上更清晰易懂，称为【增词法 / 增译法 (Amplification)】。",
+                tip: "如果直接把 Wet market 直译为“湿市场”，外国读者会误以为是“潮湿的市场”，因此需要增词补充功能说明。"
+            },
+            {
+                part: 'part1',
+                category: "技巧 4：省词法 (Omission)",
+                context: "JPJC 课件一 · 词语级技巧",
+                source: "He put his hands into his pockets and shrugged his shoulders.",
+                target: "他把双手插进口袋，耸了耸肩。",
+                prompt: "译文省略了英文中三次出现的物主代词 “his”，这体现了哪种翻译技巧？为什么？",
+                options: [
+                    "省词法 (Omission)——删除不符合中文表达习惯的冗余代词，避免“翻译腔”",
+                    "增词法 (Amplification)——增加了“把”字结构以补齐中文语法成分",
+                    "音译法 (Transliteration)——保留了英文原句的动作节奏",
+                    "套用法 (Adaptation)——直接套用了中文现成的四字成语"
+                ],
+                correct: 0,
+                explanation: "英文语法严密，必须明确写出 his hands, his pockets, his shoulders；但中文承前省主语和定语，若译成“把他的手放进他的口袋，耸了他的肩”就会产生浓重的“翻译腔”。删去冗余词属于【省词法 (Omission)】。",
+                tip: "汉译英时也常用省词法，如课件例句：“我们要保持高度的警惕性” → We must remain highly vigilant（省去中文抽象范畴词“的”、“性”）。"
+            },
+
+            // --- 第二课：句式重构与 AI 审校 (part2) ---
+            {
+                part: 'part2',
+                category: "技巧 5：词类转换法 (Conversion)",
+                context: "JPJC 课件二 · 句式重构技巧",
+                source: "The successful launch of the satellite marked a major milestone.",
+                target: "卫星成功发射，标志着一个重要的里程碑。",
+                prompt: "原文中的名词短语 'The successful launch' 在译文中转化为动词结构“卫星成功发射”，这是因为：",
+                options: [
+                    "英语重静态（名词优势），中文重动态（动词优势），需用词类转换法",
+                    "英语重动态，中文重静态，必须逐词保留词性",
+                    "采用了音译法保留原句的节奏感",
+                    "采用了正说反译法改变句意"
+                ],
+                correct: 0,
+                explanation: "课件重点强调：英语具有“名词优势”（多用名词和介词），中文具有“动词优势”（多用动词）。将英文名词转化为中文动词（或反之），使表达自然流畅，这就是【词类转换法 (Conversion)】。",
+                tip: "反向例子（中译英）：课件中“新加坡政府大力发展绿色科技” → The Singapore government’s vigorous development of green technology...（动词“发展”转为名词 development）。"
+            },
+            {
+                part: 'part2',
+                category: "技巧 6：变序法 / 换序译法 (Inversion)",
+                context: "JPJC 课件二 · 句式重构技巧",
+                source: "The meeting held at the headquarters yesterday was successful.",
+                target: "昨天在总部举行的会议非常成功。",
+                prompt: "英文中的后置定语 'held at the headquarters yesterday' 在中文里移到了“会议”之前，这运用了什么技巧？",
+                options: [
+                    "变序法 / 换序译法 (Inversion)",
+                    "套用法 (Adaptation)",
+                    "音译法 (Transliteration)",
+                    "正说反译 (Negation)"
+                ],
+                correct: 0,
+                explanation: "英语习惯“重心前置、修饰语后置”（如定语从句、分词短语跟在名词后），而中文习惯“修饰语前置”。调整定语或状语的语序以符合目标语习惯，称为【变序法 / 换序译法 (Inversion)】。",
+                tip: "在课件另一例句中：英文“aims to prevent dementia in seniors（预防认知障碍症在年长者中）”汉译时也要换序为“协助年长者预防认知障碍症”。"
+            },
+            {
+                part: 'part2',
+                category: "技巧 7：转句译法 / 拆合法 (Recasting)",
+                context: "JPJC 课件二 · 句式重构技巧",
+                source: "The newly launched community programme, which aims to bridge the digital divide among seniors by offering free one-on-one smartphone workshops at local community clubs, has received overwhelming support...",
+                target: "新推出的社区计划旨在缩小年长者的数码鸿沟，通过在各区民众俱乐部举办免费的一对一智能手机工作坊来实现这一目标。该计划一经推出，便获得了……",
+                prompt: "译者将包含定语从句和介词短语的英文长句拆分成多个中文短句，这主要基于英汉语言的哪项本质差异？",
+                options: [
+                    "英文多“形合”长句，中文多“意合”流水短句，需用转句译法（拆分）",
+                    "中文必须使用大量定语从句才能体现正式语体",
+                    "英文只能写短句，中文只能写长句",
+                    "采用了省词法删去了所有修饰细节"
+                ],
+                correct: 0,
+                explanation: "英文依赖连词、关系代词（which）和介词（by）构建复杂的“形合”长句；中文则偏好按时间或逻辑顺序排列的“意合”短句。把长句拆分为2-3个中文短句，正是【转句译法 / 拆合法 (Recasting)】。",
+                tip: "中译英时则相反，往往需要“合句”：如课件例句将中文三个短句合并为英文 Given..., the government must... to ensure... 的主从复合句。"
+            },
+            {
+                part: 'part2',
+                category: "技巧 8：正说反译 / 反说正译 (Negation)",
+                context: "JPJC 课件二 · 句式重构技巧",
+                source: "Wet paint. / 请勿践踏草坪。",
+                target: "油漆未干。 / Keep off the grass.",
+                prompt: "将肯定表达 'Wet paint' 译为否定句式“油漆未干”，将否定表达“请勿践踏”译为肯定祈使句 'Keep off'，这属于：",
+                options: [
+                    "正说反译 / 反说正译 (Negation)",
+                    "音译法 (Transliteration)",
+                    "套用法 (Adaptation)",
+                    "变序法 (Inversion)"
+                ],
+                correct: 0,
+                explanation: "为了顺应目标语的表达习惯或公共告示的语气要求，在翻译时进行肯定与否定视角的转换，称为【正说反译 / 反说正译 (Negation)】。",
+                tip: "日常高频正反译积累：No Entry → 禁止入内；Handle with care → 切勿重压 / 小心轻放；时间不早了 → It's getting late."
+            },
+            {
+                part: 'part2',
+                category: "人机协作 · AI 译文审校实战",
+                context: "JPJC 课件二 · AI Post-Editing 任务",
+                source: "【中文新闻原文】新加坡土地资源有限，人口密度高，政府必须提前规划基础设施建设，这样才能确保城市可持续发展。",
+                target: "【AI 初始直译】Singapore's land resources are limited, population density is high, the government must plan infrastructure construction in advance, so that it can ensure sustainable urban development.",
+                prompt: "作为人类译者，在面对英文新闻读者的归化翻译任务中，你发现 AI 初始译文存在严重的“流水句逗号拼接（Comma Splice）”问题。应该运用哪种技巧进行审校修改？",
+                options: [
+                    "转句译法（合句）：用 Given... 介词短语和 to ensure 不定式整合成地道英文长句",
+                    "音译法：保留中文拼音以体现新加坡特色",
+                    "套用法：把整句话替换成英文谚语",
+                    "正说反译：把“有限”改成“不无限”"
+                ],
+                correct: 0,
+                explanation: "AI 往往会逐字直译中文的意合短句，导致英文出现语法错误（Comma Splice）和句式松散。人类译者通过【转句译法（合句）】，改写为 'Given Singapore’s limited land resources and high population density, the government must plan infrastructure development well in advance to ensure sustainable urban growth.'，完美契合英文新闻的形合句式习惯！",
+                tip: "正如课件总结所言：“AI 擅长提供词汇素材，但人类译者依靠‘策略与技巧的结合’赋予译文灵魂。”"
+            },
+            {
+                part: 'part2',
+                category: "综合实战 · 新加坡政策译名审校",
+                context: "JPJC 课堂综合应用",
+                source: "我国政府推出“乐龄SG” (Age Well SG) 计划，旨在协助年长者在熟悉的社区中原地养老。",
+                target: "The government has launched the 'Age Well SG' initiative to help seniors age in place within familiar communities.",
+                prompt: "观察句中的结构处理：中文“旨在协助年长者……”在英文中转化为目的状语不定式 'to help seniors...'，且将“原地养老”地道地表达为 'age in place'。这综合体现了：",
+                options: [
+                    "归化策略指导下的转句（合句）与词类转换",
+                    "异化策略指导下的纯音译与变序",
+                    "纯字面直译，完全没有调整句法结构",
+                    "正说反译法与省词法"
+                ],
+                correct: 0,
+                explanation: "面向英文受众时，译者采用“归化”策略，将中文两个分句合并（转句/合句）为英文主句 + 不定式目的状语（to help...），同时用英文社会学地道术语 'age in place' 对应“原地养老”，自然流畅。",
+                tip: "遇到综合分析题时，只要抓住“宏观策略（归化/异化）+ 1-2个最显著的微观技巧（如转句、词类转换、套用等）”，就能稳拿高分！"
+            }
+        ];
+
         // 游戏状态变量
         let currentMode = 'grid'; // 默认推荐 'grid' 九宫格模式，也支持 'practice' 和 'blitz'
         let currentTopic = 'all'; // 'all', 'part1', 'part2'
@@ -124,9 +665,9 @@
             ['all', 'part1', 'part2'].forEach(t => {
                 const btn = document.getElementById(`topic-${t}`);
                 if (t === topic) {
-                    btn.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-rose-500 text-white border border-rose-400 cursor-pointer transition shadow-md";
+                    btn.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-rose-500 text-white border border-rose-500 cursor-pointer transition shadow-sm";
                 } else {
-                    btn.className = "px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800/80 text-slate-300 border border-slate-600 hover:border-slate-400 cursor-pointer transition";
+                    btn.className = "px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-rose-300 cursor-pointer transition";
                 }
             });
         }
@@ -139,16 +680,16 @@
             const blitzCard = document.getElementById('mode-blitz');
 
             gridCard.className = mode === 'grid'
-                ? "p-4 rounded-2xl border-2 border-rose-400 bg-rose-500/15 cursor-pointer transition relative overflow-hidden"
-                : "p-4 rounded-2xl border-2 border-slate-700 bg-slate-800/40 hover:border-rose-400/60 cursor-pointer transition relative overflow-hidden";
+                ? "p-4 rounded-2xl border-2 border-rose-400 bg-rose-50/80 cursor-pointer transition relative overflow-hidden shadow-sm"
+                : "p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-rose-300 cursor-pointer transition relative overflow-hidden";
 
             practiceCard.className = mode === 'practice'
-                ? "p-4 rounded-2xl border-2 border-sky-400 bg-sky-500/10 cursor-pointer transition"
-                : "p-4 rounded-2xl border-2 border-slate-700 bg-slate-800/40 hover:border-sky-400/60 cursor-pointer transition";
+                ? "p-4 rounded-2xl border-2 border-sky-400 bg-sky-50/80 cursor-pointer transition shadow-sm"
+                : "p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-sky-300 cursor-pointer transition";
 
             blitzCard.className = mode === 'blitz'
-                ? "p-4 rounded-2xl border-2 border-amber-400 bg-amber-500/10 cursor-pointer transition"
-                : "p-4 rounded-2xl border-2 border-slate-700 bg-slate-800/40 hover:border-amber-400/60 cursor-pointer transition";
+                ? "p-4 rounded-2xl border-2 border-amber-400 bg-amber-50/80 cursor-pointer transition shadow-sm"
+                : "p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-amber-300 cursor-pointer transition";
         }
 
         // 返回首页
@@ -254,18 +795,18 @@
 
                 let baseStyle = "aspect-square rounded-2xl p-2.5 sm:p-4 flex flex-col items-center justify-center text-center transition transform active:scale-95 border-2 relative ";
                 if (cell.status === 'unanswered') {
-                    baseStyle += "bg-slate-800/80 hover:bg-slate-700/90 border-slate-600/70 hover:border-rose-400 cursor-pointer hover:-translate-y-1 shadow-md";
+                    baseStyle += "bg-white hover:bg-amber-50/70 border-slate-200 hover:border-rose-400 cursor-pointer hover:-translate-y-1 shadow-sm";
                 } else if (cell.status === 'correct') {
                     baseStyle += isBingoCell
-                        ? "bg-gradient-to-br from-amber-500/30 to-emerald-500/30 border-amber-400 shadow-lg shadow-amber-500/20 cursor-default"
-                        : "bg-emerald-500/20 border-emerald-400/80 cursor-default";
+                        ? "bg-gradient-to-br from-amber-100 to-emerald-100 border-amber-400 shadow-md cursor-default"
+                        : "bg-emerald-50 border-emerald-400 cursor-default";
                 } else {
-                    baseStyle += "bg-rose-500/20 border-rose-400/80 cursor-default";
+                    baseStyle += "bg-rose-50 border-rose-400 cursor-default";
                 }
 
                 btn.className = baseStyle;
 
-                let statusIcon = `<span class="text-xs font-mono text-slate-400 mb-1">#0${cell.gridNum}</span>`;
+                let statusIcon = `<span class="text-xs font-mono font-bold text-slate-400 mb-1">#0${cell.gridNum}</span>`;
                 if (cell.status === 'correct') {
                     statusIcon = `<span class="text-lg sm:text-xl mb-1">${isBingoCell ? '🌟' : '✅'}</span>`;
                 } else if (cell.status === 'wrong') {
@@ -274,10 +815,10 @@
 
                 btn.innerHTML = `
                     ${statusIcon}
-                    <span class="text-xs sm:text-sm font-extrabold text-white leading-tight line-clamp-2">${cell.shortTitle}</span>
-                    <span class="text-[10px] mt-1.5 px-2 py-0.5 rounded-full ${
-                        cell.status === 'unanswered' ? 'bg-slate-900/80 text-sky-300' :
-                        cell.status === 'correct' ? 'bg-emerald-500/30 text-emerald-200' : 'bg-rose-500/30 text-rose-200'
+                    <span class="text-xs sm:text-sm font-extrabold text-slate-800 leading-tight line-clamp-2">${cell.shortTitle}</span>
+                    <span class="text-[10px] font-bold mt-1.5 px-2 py-0.5 rounded-full ${
+                        cell.status === 'unanswered' ? 'bg-sky-100 text-sky-700' :
+                        cell.status === 'correct' ? 'bg-emerald-200/80 text-emerald-800' : 'bg-rose-200/80 text-rose-800'
                     }">
                         ${cell.status === 'unanswered' ? '点击挑战' : cell.status === 'correct' ? '已攻克' : '需复盘'}
                     </span>
@@ -348,7 +889,81 @@
         }
 
         // 加载当前题目
-// ... existing code ...
+        function loadQuestion() {
+            isAnswered = false;
+            clearInterval(timerInterval);
+
+            const q = activeQuestions[currentQuestionIndex];
+            
+            // 更新头部进度
+            document.getElementById('question-counter').textContent = `${currentQuestionIndex + 1} / ${activeQuestions.length}`;
+            const progressPercent = ((currentQuestionIndex + 1) / activeQuestions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            // 填充题目内容
+            document.getElementById('q-category').textContent = q.category;
+            document.getElementById('q-context').textContent = q.context;
+            document.getElementById('source-text').textContent = q.source;
+            document.getElementById('target-text').textContent = q.target;
+            document.getElementById('question-prompt').textContent = q.prompt;
+
+            // 隐藏反馈面板
+            document.getElementById('feedback-panel').classList.add('hidden');
+
+            // 渲染选项
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            const labels = ['A', 'B', 'C', 'D'];
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "option-btn w-full text-left p-4 rounded-2xl flex items-center gap-3.5 text-sm sm:text-base font-semibold text-slate-700 cursor-pointer";
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-lg bg-slate-100 border border-slate-300 flex items-center justify-center text-xs font-extrabold text-slate-600 shrink-0">${labels[idx]}</span>
+                    <span class="flex-1">${optText}</span>
+                `;
+                btn.onclick = () => handleAnswer(idx, btn);
+                optionsContainer.appendChild(btn);
+            });
+
+            // 处理限时模式计时器
+            const timerBox = document.getElementById('timer-box');
+            if (currentMode === 'blitz') {
+                timerBox.classList.remove('hidden');
+                timerBox.classList.add('flex');
+                timeLeft = 25;
+                document.getElementById('timer-text').textContent = `${timeLeft}s`;
+                timerInterval = setInterval(() => {
+                    timeLeft--;
+                    document.getElementById('timer-text').textContent = `${timeLeft}s`;
+                    if (timeLeft <= 6) {
+                        timerBox.classList.add('text-rose-400', 'border-rose-500');
+                    } else {
+                        timerBox.classList.remove('text-rose-400', 'border-rose-500');
+                    }
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        handleTimeOut();
+                    }
+                }, 1000);
+            } else {
+                timerBox.classList.add('hidden');
+                timerBox.classList.remove('flex');
+            }
+        }
+
+        // 处理玩家选择
+        function handleAnswer(selectedIndex, selectedBtn) {
+            if (isAnswered) return;
+            isAnswered = true;
+            clearInterval(timerInterval);
+
+            const q = activeQuestions[currentQuestionIndex];
+            const buttons = document.querySelectorAll('.option-btn');
+            buttons.forEach(b => b.disabled = true);
+
+            const isCorrect = selectedIndex === q.correct;
+
             if (isCorrect) {
                 selectedBtn.classList.add('option-correct');
                 combo++;
@@ -385,7 +1000,46 @@
         }
 
         // 限时模式超时处理
-// ... existing code ...
+        function handleTimeOut() {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = activeQuestions[currentQuestionIndex];
+            const buttons = document.querySelectorAll('.option-btn');
+            buttons.forEach(b => b.disabled = true);
+            buttons[q.correct].classList.add('option-correct');
+
+            combo = 0;
+            wrongQuestions.push({
+                category: q.category,
+                source: q.source,
+                correctAnswer: q.options[q.correct],
+                explanation: q.explanation
+            });
+
+            updateScoreUI();
+            showFeedback(false, "时间到！考场审题要快准狠哦", q);
+        }
+
+        // 显示解析反馈面板
+        function showFeedback(isCorrect, titleText, questionObj) {
+            const panel = document.getElementById('feedback-panel');
+            const icon = document.getElementById('feedback-icon');
+            const title = document.getElementById('feedback-title');
+            const exp = document.getElementById('feedback-explanation');
+            const tip = document.getElementById('feedback-tip');
+            const nextBtn = document.getElementById('next-btn');
+
+            if (isCorrect) {
+                icon.className = "w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 border border-emerald-300 flex items-center justify-center font-bold text-lg shrink-0 mt-0.5";
+                icon.textContent = "✓";
+                title.className = "font-extrabold text-base mb-1 text-emerald-700";
+            } else {
+                icon.className = "w-8 h-8 rounded-full bg-rose-100 text-rose-600 border border-rose-300 flex items-center justify-center font-bold text-lg shrink-0 mt-0.5";
+                icon.textContent = "!";
+                title.className = "font-extrabold text-base mb-1 text-rose-700";
+            }
+
             title.textContent = titleText;
             exp.textContent = questionObj.explanation;
             tip.textContent = questionObj.tip;
@@ -402,7 +1056,19 @@
         }
 
         // 更新分数与连击UI
-// ... existing code ...
+        function updateScoreUI() {
+            document.getElementById('score-display').textContent = score;
+            const comboBadge = document.getElementById('combo-badge');
+            if (combo >= 2) {
+                comboBadge.classList.remove('hidden');
+                comboBadge.classList.add('flex');
+                document.getElementById('combo-text').textContent = `${combo} 连击`;
+            } else {
+                comboBadge.classList.add('hidden');
+                comboBadge.classList.remove('flex');
+            }
+        }
+
         // 切换下一题或结束
         function nextQuestion() {
             if (currentMode === 'grid') {
@@ -430,4 +1096,62 @@
         }
 
         // 显示结算界面
-// ... existing code ...
+        function showResults() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('grid-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            const accuracy = Math.round((correctCount / activeQuestions.length) * 100);
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('final-accuracy').textContent = `${accuracy}%`;
+            document.getElementById('final-combo').textContent = maxCombo;
+
+            // 段位评定
+            const rankBadge = document.getElementById('rank-badge');
+            const rankTitle = document.getElementById('rank-title');
+            const rankDesc = document.getElementById('rank-desc');
+
+            if (accuracy >= 90) {
+                rankBadge.textContent = "👑";
+                rankTitle.textContent = "JPJC 首席双语大译官";
+                rankDesc.textContent = "太惊艳了！你已彻底贯通“宏观策略 + 8大微观技巧”，连 AI 译文审校也难不倒你！";
+            } else if (accuracy >= 70) {
+                rankBadge.textContent = "🎖️";
+                rankTitle.textContent = "资深双语特派译员";
+                rankDesc.textContent = "基础非常扎实！大部分词法与句式重构技巧都能准确辨析，稍加复盘细节就能冲击满分！";
+            } else if (accuracy >= 50) {
+                rankBadge.textContent = "🧭";
+                rankTitle.textContent = "新锐翻译实习生";
+                rankDesc.textContent = "已经掌握了基本概念，建议打开右上角的“8大技巧速查表”对照错题再巩固一轮！";
+            } else {
+                rankBadge.textContent = "🌱";
+                rankTitle.textContent = "双语探索学徒";
+                rankDesc.textContent = "万事开头难！点开“8大技巧速查表”梳理一遍归化/异化映照关系，再来挑战一定会突飞猛进！";
+            }
+
+            // 渲染错题回顾
+            const reviewSection = document.getElementById('review-section');
+            const wrongList = document.getElementById('wrong-list');
+            if (wrongQuestions.length > 0) {
+                reviewSection.classList.remove('hidden');
+                wrongList.innerHTML = wrongQuestions.map((item) => `
+                    <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200 text-xs">
+                        <span class="inline-block px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-bold mb-1.5">${item.category}</span>
+                        <p class="text-slate-700 font-semibold mb-1">案例：${item.source}</p>
+                        <p class="text-emerald-700 font-extrabold mb-1">✓ 正确答案：${item.correctAnswer}</p>
+                        <p class="text-slate-600 leading-relaxed">${item.explanation}</p>
+                    </div>
+                `).join('');
+            } else {
+                reviewSection.classList.add('hidden');
+            }
+        }
+
+        // 打开/关闭速查锦囊
+        function toggleCheatSheet() {
+            const modal = document.getElementById('cheatsheet-modal');
+            modal.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
